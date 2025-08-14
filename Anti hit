@@ -1,0 +1,63 @@
+-- Services
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "NexoScriptGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Main frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 220, 0, 100)  -- Small size
+mainFrame.Position = UDim2.new(0.5, -110, 0.3, 0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+mainFrame.Active = true
+mainFrame.Draggable = true
+
+-- Top Label
+local topLabel = Instance.new("TextLabel")
+topLabel.Size = UDim2.new(1, -20, 0, 35)
+topLabel.Position = UDim2.new(0, 10, 0, 10)
+topLabel.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+topLabel.BorderSizePixel = 0
+topLabel.Text = "Nexo Script"
+topLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+topLabel.Font = Enum.Font.GothamBold
+topLabel.TextSize = 20
+topLabel.Parent = mainFrame
+topLabel.TextStrokeTransparency = 0.7
+topLabel.TextScaled = true
+topLabel.TextXAlignment = Enum.TextXAlignment.Center
+
+-- Blue button
+local stealButton = Instance.new("TextButton")
+stealButton.Size = UDim2.new(0.8, 0, 0, 35)
+stealButton.Position = UDim2.new(0.1, 0, 0.55, 0)
+stealButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+stealButton.BorderSizePixel = 0
+stealButton.Text = "Steal/Anti Hit"
+stealButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+stealButton.Font = Enum.Font.GothamBold
+stealButton.TextSize = 18
+stealButton.Parent = mainFrame
+stealButton.AutoButtonColor = false
+stealButton.TextScaled = true
+stealButton.TextStrokeTransparency = 0.8
+
+-- Hover effect
+stealButton.MouseEnter:Connect(function()
+    stealButton.BackgroundColor3 = Color3.fromRGB(0, 210, 255)
+end)
+stealButton.MouseLeave:Connect(function()
+    stealButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+end)
+
+-- Button click functionality: Kick player with message
+stealButton.MouseButton1Click:Connect(function()
+    player:Kick("Follow Nexo script! Join https://discord.gg/BuS7pKpFMf")
+end)
